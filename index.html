@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Catálogo de perfumes</title>
+<meta name="claude:search" content="Catálogo interactivo de perfumes árabes y de nicho con precios en pesos colombianos. Se puede buscar por nombre, filtrar por rango de precio, kits o versión sin caja, ordenar, agregar al pedido y enviarlo por WhatsApp. Estilo de boutique de fragancias.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef1ee;--surface:#f8faf8;--ink:#1d2b2a;--muted:#5d6b69;--line:#cfd8d4;--accent:#b8761a;--accent-ink:#fff;--plum:#4a2540;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a19;--surface:#1b2625;--ink:#e8eeec;--muted:#9bacaa;--line:#2f3d3b;--accent:#e0a050;--accent-ink:#1a1206;--plum:#d9a8cc;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a19;--surface:#1b2625;--ink:#e8eeec;--muted:#9bacaa;--line:#2f3d3b;--accent:#e0a050;--accent-ink:#1a1206;--plum:#d9a8cc;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font:italic 500 clamp(34px,6vw,58px)/1.05 "Bodoni Moda",Georgia,serif;margin:0}
+.sub{color:var(--muted);margin:8px 0 0;max-width:46ch}
+.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:600;position:sticky;top:12px}
+.tools{display:grid;gap:12px;grid-template-columns:1fr auto;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tools input,.tools select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 6px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--bg)}
+.count{color:var(--muted);font-size:14px;margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;padding-bottom:60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.art{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.art svg{height:78%}
+.tag{position:absolute;top:8px;left:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.name{font:500 19px/1.2 "Bodoni Moda",Georgia,serif;flex:1}
+.price{font-weight:600}
+.add{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:9px;font-weight:600;cursor:pointer}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:0;width:min(520px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(10,18,17,.55)}
+.mhead{display:flex;justify-content:flex-end;padding:10px 12px 0}
+.x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--muted)}
+.cartbox{padding:0 24px 24px}
+.cartbox h2{font:italic 500 28px "Bodoni Moda",Georgia,serif;margin:0 0 6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .qty button{width:28px;height:28px;font-size:16px}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:18px;padding:14px 0}
+.wa{display:block;text-align:center;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px;font-weight:600}
+.clear{background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;margin-top:10px;padding:0}
+@media (max-width:640px){.tools{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.wrap{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Colección de fragancias</h1>
+      <p class="sub">Busca tu perfume, agrégalo al pedido y lo confirmamos por WhatsApp.</p>
+    </div>
+    <button class="cartbtn" id="openCart">Mi pedido (<span id="n">0</span>)</button>
+  </header>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Buscar perfume" aria-label="Buscar">
+    <select id="sort" aria-label="Ordenar"><option value="">Orden original</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre: A a Z</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+</div>
+<dialog id="cart" aria-label="Mi pedido"><div class="mhead"><button class="x" data-close aria-label="Cerrar">×</button></div><div class="cartbox" id="cbody"></div></dialog>
+<script>
+/* EDITA AQUÍ: número de WhatsApp (con indicativo, sin +) */
+var WHATSAPP="573214601554";
+var D=[["Ahli",380000],["Ahli sin caja",350000],["Another lab",350000],["Ilmin",500000],["Ilmin sin caja",420000],["Blackoud",350000],["Oussal",200000],["Devier",550000],["Mundus",235000],["Kit Yara",210000],["Khamrah Waha",300000],["Club de Nuit Intense man",200000],["Asad Bourbon",220000],["Lattafa Asad",200000],["Stallion 53",180000],["Club de nuit Oud",300000],["Supremacy",190000],["Yum Yum",250000],["Levante Bleu intense",215000],["Levante intense",215000],["Mi amour",215000],["Jo Milano Aries",320000],["Dubai King",215000],["Hawas Ice",290000],["Lattafa Al fursan",180000],["Lattafa Oud for glory",190000],["Lattafa noble bush",190000],["Lattafa the kingdom",210000],["Kit Lattafa Fakhar",200000],["Lattafa Yara",200000],["Afnan rare passion",150000],["Game of spades Royale",385000],["Game of spades Blind-bid",385000],["Afnan Turathi",385000],["Club de nuit Woman",220000],["Club de nuit urban man",200000],["Paris Corner Marshmallow Blush",220000],["Lattafa Khamrah",200000],["Oud Wonder",150000],["Afnan 9pm rebel",280000],["Lattafa Angham",260000],["Rave Now Women",190000],["Yara Elixir",230000],["Mandarin Sky",200000],["Mandarin Sky Elixir",260000],["Lattafa Jasoor",210000],["Qatar King 786",215000],["Zukhruf Cherry",150000],["Maison Alhambra Sceptre Oceana",150000],["Maison Alhambra Domino essence",150000],["Lattafa Ana abiyedh rouge",150000],["Lattafa Vintage Radio",220000]];
+var P=D.map(function(d,i){var n=d[0].trim(),h=0;for(var k=0;k<n.length;k++)h=(h*31+n.charCodeAt(k))%360;
+return {id:i,n:n,p:d[1],h:h,kit:/^kit\b/i.test(n),sc:/sin caja/i.test(n)}});
+var F=[{k:"",t:"Todos"},{k:"lt200",t:"Hasta $200.000",f:function(p){return p.p<=200000}},{k:"mid",t:"$200.000 a $300.000",f:function(p){return p.p>200000&&p.p<=300000}},{k:"gt300",t:"Más de $300.000",f:function(p){return p.p>300000}},{k:"kit",t:"Kits",f:function(p){return p.kit}},{k:"sc",t:"Sin caja",f:function(p){return p.sc}}];
+var st={f:"",q:"",sort:""},cart={};
+var $=function(i){return document.getElementById(i)};
+var cop=function(v){return "$"+v.toLocaleString("es-CO")};
+function bottle(h){var c="hsl("+h+",45%,62%)";return '<svg viewBox="0 0 60 100" aria-hidden="true"><rect x="24" y="4" width="12" height="12" rx="2" fill="#2b2b2b"/><rect x="27" y="14" width="6" height="8" fill="#9a8a6a"/><rect x="8" y="22" width="44" height="72" rx="10" fill="'+c+'"/><rect x="14" y="30" width="6" height="56" rx="3" fill="#fff" opacity=".35"/><rect x="22" y="52" width="26" height="22" rx="2" fill="#fff" opacity=".55"/></svg>'}
+function ctl(p){var q=cart[p.id]||0;return q?'<div class="qty"><button data-d="-1" data-id="'+p.id+'" aria-label="Quitar uno">−</button><b>'+q+'</b><button data-d="1" data-id="'+p.id+'" aria-label="Agregar uno">+</button></div>':'<button class="add" data-d="1" data-id="'+p.id+'">Agregar al pedido</button>'}
+function chips(){$("chips").innerHTML=F.map(function(x){return '<button class="chip" data-f="'+x.k+'" aria-pressed="'+(st.f===x.k)+'">'+x.t+'</button>'}).join("")}
+function list(){var q=st.q.toLowerCase(),f=F.find(function(x){return x.k===st.f});
+var r=P.filter(function(p){return (!f.f||f.f(p))&&(!q||p.n.toLowerCase().indexOf(q)>-1)});
+if(st.sort==="asc")r.sort(function(a,b){return a.p-b.p});if(st.sort==="desc")r.sort(function(a,b){return b.p-a.p});if(st.sort==="az")r.sort(function(a,b){return a.n.localeCompare(b.n)});
+$("count").textContent=r.length+(r.length===1?" perfume":" perfumes");
+$("grid").innerHTML=r.length?r.map(function(p){return '<div class="card"><div class="art" style="background:hsl('+p.h+',40%,60%,.18)">'+bottle(p.h)+(p.kit?'<span class="tag">Kit</span>':p.sc?'<span class="tag">Sin caja</span>':'')+'</div><div class="info"><div class="name">'+p.n+'</div><div class="price">'+cop(p.p)+'</div><div id="c'+p.id+'">'+ctl(p)+'</div></div></div>'}).join(""):'<div class="empty">No encontramos perfumes con esa búsqueda. Prueba con otro nombre o quita el filtro.</div>';
+chips()}
+function badge(){$("n").textContent=Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<1)delete cart[id];badge();var c=$("c"+id);if(c)c.innerHTML=ctl(P[id]);if($("cart").open)renderCart()}
+function renderCart(){var t=0,b=$("cbody"),ks=Object.keys(cart);
+if(!ks.length){b.innerHTML='<h2>Mi pedido</h2><p class="sub">Aún no has agregado perfumes. Elige uno del catálogo.</p>';return}
+var rows=ks.map(function(k){var p=P[k],s=p.p*cart[k];t+=s;return '<div class="row"><div><b>'+p.n+'</b><div class="sub" style="margin:0">'+cop(s)+'</div></div><div class="qty"><button data-d="-1" data-id="'+k+'" aria-label="Quitar uno">−</button>'+cart[k]+'<button data-d="1" data-id="'+k+'" aria-label="Agregar uno">+</button></div></div>'}).join("");
+var msg="Hola, quiero hacer este pedido:\n"+ks.map(function(k){return "• "+cart[k]+" x "+P[k].n+" ("+cop(P[k].p*cart[k])+")"}).join("\n")+"\nTotal: "+cop(t);
+b.innerHTML='<h2>Mi pedido</h2>'+rows+'<div class="total"><span>Total</span><span>'+cop(t)+'</span></div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg)+'">Enviar pedido por WhatsApp</a><button class="clear" id="clr">Vaciar pedido</button>'}
+function act(e){var b=e.target.closest("[data-d]");if(b)change(+b.dataset.id,+b.dataset.d)}
+$("grid").onclick=act;
+$("cbody").onclick=function(e){if(e.target.id==="clr"){cart={};badge();list();renderCart();return}act(e)};
+$("q").oninput=function(e){st.q=e.target.value;list()};
+$("sort").onchange=function(e){st.sort=e.target.value;list()};
+$("chips").onclick=function(e){var b=e.target.closest("[data-f]");if(b){st.f=b.dataset.f;list()}};
+$("openCart").onclick=function(){renderCart();$("cart").showModal()};
+$("cart").addEventListener("close",list);
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){$("cart").close()}});
+$("cart").addEventListener("click",function(e){if(e.target===$("cart"))$("cart").close()});
+list();
+</script>
+</body>
+</html>
