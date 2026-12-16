@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARAB LAB | Perfumes — Curaduría en Perfumería Árabe Original</title>
+  <meta name="description" content="Curaduría en perfumería árabe original. Fragancias con carácter, sin pagar de más. Envíos seguros a toda Colombia." />
+
+  <!-- Tipografías editoriales y limpias: Cinzel + Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada con la paleta oficial de ARAB LAB -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              DEFAULT: '#241F1B',
+              deep: '#1C1815',
+              card: '#2D2722',
+              hover: '#362F29'
+            },
+            bronze: {
+              DEFAULT: '#B49264',
+              light: '#C8A878',
+              dark: '#8E6F46',
+              muted: 'rgba(180, 146, 100, 0.14)'
+            },
+            ivory: {
+              DEFAULT: '#EFE8DC',
+              muted: '#A99F91'
+            }
+          },
+          fontFamily: {
+            display: ['"Cinzel"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'bronze-glow': '0 0 28px -6px rgba(180, 146, 100, 0.24)',
+            'card': '0 12px 32px -12px rgba(12, 10, 8, 0.85)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base en marrón espresso y marfil */
+    body {
+      background-color: #241F1B;
+      color: #EFE8DC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Atmósfera cálida radial inspirada en el fondo del logotipo */
+    .bg-arablab-texture {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(180, 146, 100, 0.11) 0%, transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(28, 24, 21, 0.65) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(180, 146, 100, 0.05) 0%, transparent 50%);
+    }
+
+    /* Degradado metálico oro bronce envejecido */
+    .text-bronze-gradient {
+      background: linear-gradient(135deg, #EFE8DC 0%, #C8A878 45%, #B49264 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Botón metálico oro bronce */
+    .btn-bronze {
+      background: linear-gradient(135deg, #C8A878 0%, #B49264 55%, #96764B 100%);
+      color: #1C1815;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-bronze:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px -6px rgba(180, 146, 100, 0.45);
+    }
+    .btn-bronze:active {
+      transform: translateY(0);
+    }
+
+    /* Marco ornamental sutil */
+    .ornament-border {
+      border: 1px solid rgba(180, 146, 100, 0.25);
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1C1815;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #473E36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B49264;
+    }
+
+    /* Ocultar barra horizontal en pills de filtros */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-espresso bg-arablab-texture min-h-screen flex flex-col selection:bg-bronze selection:text-espresso-deep">
+
+  <!-- =====================================================================
+       CONFIGURACIÓN RÁPIDA DE MARCA (Edita tu número de WhatsApp aquí)
+       ===================================================================== -->
+  <script>
+    const STORE_CONFIG = {
+      brandName: 'ARAB LAB',
+      brandSubtitle: 'PERFUMES',
+      instagramHandle: '@arablab.perfumes',
+      // Formato internacional sin '+' ni espacios (57 = Colombia + 10 dígitos)
+      whatsappNumber: '573000000000',
+      freeShippingThreshold: 3, // Envío gratis desde 3 unidades
+      currencyLocale: 'es-CO'
+    };
+  </script>
+
+  <!-- BANNER SUPERIOR DE ENVÍOS -->
+  <div class="bg-espresso-deep border-b border-bronze/25 py-2.5 px-4 text-center relative z-30">
+    <p class="text-xs sm:text-sm font-medium tracking-wide text-ivory">
+      📦 Envíos seguros a toda Colombia <span class="mx-2 text-bronze/50">•</span> <span class="font-semibold text-bronze-light">Gratis desde 3 unidades</span>
+    </p>
+  </div>
+
+  <!-- HEADER MINIMALISTA CON LOGOTIPO OFICIAL -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-espresso/90 border-b border-bronze/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Identidad de marca con imagen oficial images/logo.jpg + fallback SVG -->
+      <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="w-12 h-12 rounded-xl bg-espresso-deep border border-bronze/40 overflow-hidden flex items-center justify-center shadow-bronze-glow group-hover:border-bronze transition-colors shrink-0">
+          <img
+            src="images/logo.jpg"
+            alt="ARAB LAB Perfumes"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <!-- Respaldo SVG del monograma entrelazado AL de IMG_0098.JPG -->
+          <svg class="hidden w-9 h-9" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="120" height="120" fill="#241F1B"/>
+            <!-- Letra L en marfil con interior bronce -->
+            <path d="M53 38H63V84H88L84 92H53V38Z" stroke="#EFE8DC" stroke-width="2.6" stroke-linejoin="round"/>
+            <line x1="58" y1="42" x2="58" y2="87" stroke="#B49264" stroke-width="2"/>
+            <!-- Letra A entrelazada -->
+            <path d="M60 22L34 82H44L50 67H71L77 82H87L60 22Z" stroke="#EFE8DC" stroke-width="2.6" stroke-linejoin="round"/>
+            <line x1="60" y1="30" x2="80" y2="79" stroke="#B49264" stroke-width="2"/>
+            <!-- Trazo curvo elegante de la A -->
+            <path d="M31 66C34 54 48 53 69 65" stroke="#EFE8DC" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-semibold tracking-[0.18em] text-bronze leading-none">
+            ARAB LAB
+          </h1>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-[10px] sm:text-[11px] tracking-[0.28em] text-ivory uppercase">Perfumes</span>
+            <span class="text-bronze/40 text-xs hidden sm:inline">|</span>
+            <span class="text-[11px] text-ivory-muted hidden sm:inline">@arablab.perfumes</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Botón de carrito / pedido en header -->
+      <button
+        id="openCartBtn"
+        type="button"
+        aria-label="Abrir resumen de pedido"
+        class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-espresso-deep hover:bg-espresso-card border border-bronze/35 hover:border-bronze text-sm font-medium text-ivory transition-all shadow-card"
+      >
+        <svg class="w-5 h-5 text-bronze" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="hidden sm:inline text-ivory">Mi Pedido</span>
+        <span
+          id="headerCartCount"
+          class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-bold bg-bronze text-espresso-deep"
+        >
+          0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO EDITORIAL CON MARCO ORNAMENTAL INSPIRADO EN IMG_0098.JPG -->
+  <section class="pt-8 pb-8 sm:pt-12 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+    <div class="relative bg-espresso-deep/90 border border-bronze/30 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-card overflow-hidden">
+      <!-- Filigranas ornamentales en las 4 esquinas inspiradas en la imagen oficial -->
+      <svg class="w-16 h-16 sm:w-24 sm:h-24 text-bronze/45 absolute top-2.5 left-2.5 pointer-events-none" viewBox="0 0 100 100" fill="none">
+        <path d="M2 98V12C2 6.477 6.477 2 12 2H98" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M6 60C6 34 16 16 40 6" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M6 42C12 28 22 18 34 10" stroke="currentColor" stroke-width="1"/>
+        <path d="M12 28C18 20 24 15 30 12" stroke="currentColor" stroke-width="1"/>
+        <path d="M6 26C10 18 16 12 24 8" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <svg class="w-16 h-16 sm:w-24 sm:h-24 text-bronze/45 absolute top-2.5 right-2.5 pointer-events-none scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+        <path d="M2 98V12C2 6.477 6.477 2 12 2H98" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M6 60C6 34 16 16 40 6" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M6 42C12 28 22 18 34 10" stroke="currentColor" stroke-width="1"/>
+        <path d="M12 28C18 20 24 15 30 12" stroke="currentColor" stroke-width="1"/>
+        <path d="M6 26C10 18 16 12 24 8" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <svg class="w-16 h-16 sm:w-24 sm:h-24 text-bronze/45 absolute bottom-2.5 left-2.5 pointer-events-none scale-y-[-1]" viewBox="0 0 100 100" fill="none">
+        <path d="M2 98V12C2 6.477 6.477 2 12 2H98" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M6 60C6 34 16 16 40 6" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M6 42C12 28 22 18 34 10" stroke="currentColor" stroke-width="1"/>
+        <path d="M12 28C18 20 24 15 30 12" stroke="currentColor" stroke-width="1"/>
+        <path d="M6 26C10 18 16 12 24 8" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <svg class="w-16 h-16 sm:w-24 sm:h-24 text-bronze/45 absolute bottom-2.5 right-2.5 pointer-events-none scale-[-1]" viewBox="0 0 100 100" fill="none">
+        <path d="M2 98V12C2 6.477 6.477 2 12 2H98" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M6 60C6 34 16 16 40 6" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M6 42C12 28 22 18 34 10" stroke="currentColor" stroke-width="1"/>
+        <path d="M12 28C18 20 24 15 30 12" stroke="currentColor" stroke-width="1"/>
+        <path d="M6 26C10 18 16 12 24 8" stroke="currentColor" stroke-width="1"/>
+      </svg>
+
+      <div class="relative z-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+        <!-- Emblema / Tarjeta oficial de marca -->
+        <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-espresso border border-bronze/40 shadow-bronze-glow overflow-hidden shrink-0 flex items-center justify-center">
+          <img
+            src="images/logo.jpg"
+            alt="Logotipo Oficial ARAB LAB Perfumes"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <!-- Respaldo SVG completo idéntico al emblema oficial de IMG_0098.JPG -->
+          <svg class="hidden w-full h-full" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="300" fill="#241F1B"/>
+            <rect x="12" y="12" width="276" height="276" stroke="#B49264" stroke-opacity="0.35" stroke-width="1.2"/>
+            <!-- Monograma AL -->
+            <path d="M138 78H154V146H192L186 158H138V78Z" stroke="#EFE8DC" stroke-width="3.2" stroke-linejoin="round"/>
+            <line x1="146" y1="84" x2="146" y2="151" stroke="#B49264" stroke-width="2.5"/>
+            <path d="M150 54L112 142H126L135 120H166L175 142H189L150 54Z" stroke="#EFE8DC" stroke-width="3.2" stroke-linejoin="round"/>
+            <line x1="150" y1="66" x2="179" y2="138" stroke="#B49264" stroke-width="2.5"/>
+            <path d="M106 118C111 101 132 99 164 117" stroke="#EFE8DC" stroke-width="3" stroke-linecap="round"/>
+            <!-- Título ARAB LAB -->
+            <text x="150" y="198" text-anchor="middle" fill="#B49264" font-family="Cinzel, Georgia, serif" font-size="27" font-weight="600" letter-spacing="4">ARAB LAB</text>
+            <!-- Ornamento divisor con rombo -->
+            <line x1="82" y1="214" x2="142" y2="214" stroke="#EFE8DC" stroke-opacity="0.7" stroke-width="1.2"/>
+            <polygon points="150,209 155,214 150,219 145,214" stroke="#EFE8DC" stroke-width="1.2" fill="none"/>
+            <line x1="158" y1="214" x2="218" y2="214" stroke="#EFE8DC" stroke-opacity="0.7" stroke-width="1.2"/>
+            <!-- Subtítulo PERFUMES -->
+            <text x="150" y="238" text-anchor="middle" fill="#EFE8DC" font-family="Plus Jakarta Sans, sans-serif" font-size="13" letter-spacing="6">PERFUMES</text>
+          </svg>
+        </div>
+
+        <!-- Copy editorial -->
+        <div class="text-center lg:text-left flex-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-bronze-muted border border-bronze/30 text-bronze-light text-xs font-medium tracking-widest uppercase mb-4">
+            <span>100% Originales · Sellados</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory tracking-tight leading-[1.12]">
+            Curaduría en perfumería <span class="italic text-bronze-gradient">árabe original</span> ✨
+          </h2>
+
+          <p class="mt-3.5 text-sm sm:text-base text-ivory-muted max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+            Fragancias con carácter, proyección memorable y estética de alta perfumería, sin pagar de más.
+          </p>
+
+          <!-- Línea divisoria con rombo central estilo ARAB LAB -->
+          <div class="flex items-center justify-center lg:justify-start gap-3 my-5 max-w-md mx-auto lg:mx-0">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent via-bronze/50 to-bronze/70"></span>
+            <span class="w-2 h-2 rotate-45 border border-ivory/80"></span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent via-bronze/50 to-bronze/70"></span>
+          </div>
+
+          <p class="text-xs sm:text-sm font-medium text-bronze-light tracking-wide">
+            Curaduría en perfumería árabe original • Envíos a toda Colombia • Gratis desde 3 unidades
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA DE BÚSQUEDA, FILTROS Y ORDENAMIENTO -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mb-8">
+    <div class="bg-espresso-card/90 backdrop-blur-md border border-bronze/25 rounded-2xl p-4 sm:p-5 shadow-card space-y-4">
+      <!-- Fila superior: Buscador + Ordenamiento -->
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Input buscador -->
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-ivory-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Buscar por nombre o casa (Lattafa, Afnan, Armaf, Maison Alhambra, Paris Corner...)"
+            class="w-full pl-11 pr-10 py-3 rounded-xl bg-espresso-deep border border-bronze/25 focus:border-bronze focus:ring-1 focus:ring-bronze/40 text-sm text-ivory placeholder-ivory-muted/70 outline-none transition-all"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="Limpiar búsqueda"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-ivory-muted hover:text-ivory p-1"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Selector de ordenamiento -->
+        <div class="flex items-center gap-2 md:w-64">
+          <label for="sortSelect" class="sr-only">Ordenar por</label>
+          <select
+            id="sortSelect"
+            class="w-full py-3 px-3.5 rounded-xl bg-espresso-deep border border-bronze/25 focus:border-bronze text-sm text-ivory outline-none cursor-pointer transition-all"
+          >
+            <option value="featured">Orden: Destacados ARAB LAB</option>
+            <option value="price-asc">Precio: Menor a mayor</option>
+            <option value="price-desc">Precio: Mayor a menor</option>
+            <option value="alpha-asc">Nombre: A - Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Fila inferior: Filtros rápidos por rango de precio + contador -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        <div id="priceFilterGroup" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-pill active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all bg-bronze text-espresso-deep border-bronze"
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            data-filter="under-200"
+            class="filter-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium border transition-all bg-espresso-deep text-ivory/85 border-bronze/20 hover:border-bronze/50"
+          >
+            Menos de $200k
+          </button>
+          <button
+            type="button"
+            data-filter="200-260"
+            class="filter-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium border transition-all bg-espresso-deep text-ivory/85 border-bronze/20 hover:border-bronze/50"
+          >
+            $200k – $260k
+          </button>
+          <button
+            type="button"
+            data-filter="niche-270"
+            class="filter-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium border transition-all bg-espresso-deep text-ivory/85 border-bronze/20 hover:border-bronze/50"
+          >
+            Niche / Exclusivos +$270k
+          </button>
+        </div>
+
+        <p id="resultsCounter" class="text-xs text-ivory-muted shrink-0">
+          Cargando catálogo...
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID DE PRODUCTOS -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-28">
+    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+      <!-- Las tarjetas se renderizan dinámicamente desde JS -->
+    </div>
+
+    <!-- Estado vacío cuando no hay coincidencias -->
+    <div id="emptyState" class="hidden text-center py-20 px-4 bg-espresso-card/60 border border-bronze/25 rounded-2xl">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-bronze-muted border border-bronze/35 flex items-center justify-center text-bronze text-2xl">
+        ✦
+      </div>
+      <h3 class="font-serif text-2xl text-ivory font-semibold">No encontramos esa fragancia</h3>
+      <p class="text-sm text-ivory-muted mt-1.5 max-w-md mx-auto">
+        Intenta buscar por otra casa (Lattafa, Afnan, Armaf, Maison Alhambra) o restablece los filtros.
+      </p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-5 px-5 py-2.5 rounded-xl border border-bronze/60 text-bronze-light text-xs font-semibold uppercase tracking-wider hover:bg-bronze hover:text-espresso-deep transition-all"
+      >
+        Ver todo el catálogo
+      </button>
+    </div>
+  </main>
+
+  <!-- FOOTER MINIMALISTA -->
+  <footer class="border-t border-bronze/20 bg-espresso-deep py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="flex items-center justify-center sm:justify-start gap-2.5">
+          <span class="font-display text-lg font-semibold tracking-[0.18em] text-bronze">ARAB LAB</span>
+          <span class="text-[11px] tracking-[0.25em] text-ivory uppercase">Perfumes</span>
+        </div>
+        <p class="text-xs text-ivory-muted mt-1">
+          Curaduría en perfumería árabe original • Envíos a toda Colombia • Gratis desde 3 unidades.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-ivory-muted">
+        <span>Instagram: <strong class="text-bronze-light font-medium">@arablab.perfumes</strong></span>
+        <span class="text-bronze/30">•</span>
+        <span id="dataSourceBadge" class="text-ivory-muted">Catálogo verificado</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE ASESORÍA PERSONALIZADA WHATSAPP -->
+  <a
+    id="floatingAdvisorBtn"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fixed bottom-5 left-4 sm:left-6 z-30 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-espresso-deep/95 hover:bg-espresso-card border border-bronze/45 hover:border-bronze text-ivory shadow-card backdrop-blur-md transition-all group"
+  >
+    <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+    </span>
+    <span class="text-xs sm:text-sm font-medium pr-1">
+      ¿No sabes cuál elegir? <span class="text-bronze-light font-semibold">Te asesoro</span>
+    </span>
+  </a>
+
+  <!-- BOTÓN FLOTANTE DE PEDIDO (Móvil / Rápido cuando hay items) -->
+  <button
+    id="floatingCartBtn"
+    type="button"
+    class="hidden fixed bottom-5 right-4 sm:right-6 z-30 items-center gap-2.5 px-4 py-3 rounded-2xl btn-bronze font-semibold text-xs sm:text-sm shadow-bronze-glow"
+  >
+    <span>Ver Pedido</span>
+    <span id="floatingCartBadge" class="px-2 py-0.5 rounded-full bg-espresso-deep text-bronze-light text-xs font-bold">0</span>
+  </button>
+
+  <!-- =====================================================================
+       DRAWER LATERAL DE PEDIDO / COTIZACIÓN WHATSAPP
+       ===================================================================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside
+    id="cartDrawer"
+    aria-label="Resumen de pedido"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-espresso-card border-l border-bronze/30 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Encabezado del Drawer -->
+    <div class="p-5 border-b border-bronze/20 flex items-center justify-between bg-espresso-deep">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-ivory tracking-wide">Tu Selección</h3>
+        <p class="text-xs text-ivory-muted">Cotización directa sin compromiso</p>
+      </div>
+      <button
+        id="closeCartBtn"
+        type="button"
+        aria-label="Cerrar panel"
+        class="w-9 h-9 rounded-xl bg-espresso border border-bronze/25 text-ivory-muted hover:text-ivory hover:border-bronze flex items-center justify-center transition-colors"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Barra de progreso dinámico de Envío Gratis -->
+    <div class="px-5 py-3.5 bg-espresso/90 border-b border-bronze/20">
+      <div class="flex items-center justify-between text-xs mb-2">
+        <span id="shippingProgressText" class="font-medium text-ivory">
+          ¡Te faltan 3 perfumes para envío GRATIS!
+        </span>
+        <span id="shippingProgressCount" class="text-bronze-light font-semibold">0/3</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-espresso-deep border border-bronze/20 overflow-hidden">
+        <div
+          id="shippingProgressBar"
+          class="h-full rounded-full bg-gradient-to-r from-bronze-dark via-bronze to-bronze-light transition-all duration-300"
+          style="width: 0%"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Lista de perfumes agregados -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <!-- Pie del Drawer con subtotal y envío a WhatsApp -->
+    <div class="p-5 border-t border-bronze/25 bg-espresso-deep space-y-4">
+      <!-- Input opcional para ciudad de destino -->
+      <div>
+        <label for="customerCityInput" class="block text-[11px] uppercase tracking-wider text-ivory-muted mb-1.5">
+          Ciudad de entrega (Opcional)
+        </label>
+        <input
+          id="customerCityInput"
+          type="text"
+          placeholder="Ej. Medellín, Bogotá, Cali..."
+          class="w-full px-3.5 py-2 rounded-xl bg-espresso border border-bronze/25 focus:border-bronze text-xs text-ivory placeholder-ivory-muted/60 outline-none"
+        />
+      </div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-ivory-muted">
+          <span>Unidades seleccionadas</span>
+          <span id="cartTotalUnits" class="text-ivory font-medium">0</span>
+        </div>
+        <div class="flex justify-between text-ivory-muted">
+          <span>Envío nacional</span>
+          <span id="cartShippingStatus" class="text-ivory font-medium">Por confirmar</span>
+        </div>
+        <div class="flex justify-between items-baseline pt-2 border-t border-bronze/20">
+          <span class="text-ivory font-medium">Subtotal estimado</span>
+          <span id="cartSubtotal" class="font-serif text-2xl font-bold text-bronze-gradient">$0</span>
+        </div>
+      </div>
+
+      <button
+        id="sendWhatsAppBtn"
+        type="button"
+        disabled
+        class="w-full py-3.5 px-5 rounded-xl btn-bronze font-bold text-sm tracking-wide flex items-center justify-center gap-2.5 disabled:opacity-40 disabled:pointer-events-none"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Pedir por WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOAST DE NOTIFICACIÓN RÁPIDA -->
+  <div
+    id="toastNotification"
+    class="fixed top-24 right-4 sm:right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300"
+  >
+    <div class="bg-espresso-deep border border-bronze/60 text-ivory px-4 py-3 rounded-xl shadow-bronze-glow flex items-center gap-2.5 text-xs sm:text-sm">
+      <span class="text-bronze">✦</span>
+      <span id="toastMessage">Agregado al pedido</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA DE CATÁLOGO, FALLBACK EMBEDDED Y CARRITO WHATSAPP
+       ===================================================================== -->
+  <script>
+    // Catálogo de respaldo embebido (#31 al #52) por si aún no existe ./perfumes.json o se abre local
+    const FALLBACK_PERFUMES = [
+      { id: 31, nombre: "Afnan rare passion", precio: 150000, imagen: "images/afnan-rare-passion.jpg" },
+      { id: 32, nombre: "Game of spades Royale", precio: 385000, imagen: "images/game-of-spades-royale.jpg" },
+      { id: 33, nombre: "Game of spades Blind-bid", precio: 385000, imagen: "images/game-of-spades-blind-bid.jpg" },
+      { id: 34, nombre: "Afnan Turathi", precio: 385000, imagen: "images/afnan-turathi.jpg" },
+      { id: 35, nombre: "Club de nuit Woman", precio: 220000, imagen: "images/club-de-nuit-woman.jpg" },
+      { id: 36, nombre: "Club de nuit urban man", precio: 200000, imagen: "images/club-de-nuit-urban-man.jpg" },
+      { id: 37, nombre: "Paris Corner Marshmallow Blush", precio: 220000, imagen: "images/paris-corner-marshmallow-blush.jpg" },
+      { id: 38, nombre: "Lattafa Khamrah", precio: 200000, imagen: "images/lattafa-khamrah.jpg" },
+      { id: 39, nombre: "Oud Wonder", precio: 150000, imagen: "images/oud-wonder.jpg" },
+      { id: 40, nombre: "Afnan 9pm rebel", precio: 280000, imagen: "images/afnan-9pm-rebel.jpg" },
+      { id: 41, nombre: "Lattafa Angham", precio: 260000, imagen: "images/lattafa-angham.jpg" },
+      { id: 42, nombre: "Rave Now Women", precio: 190000, imagen: "images/rave-now-women.jpg" },
+      { id: 43, nombre: "Yara Elixir", precio: 230000, imagen: "images/yara-elixir.jpg" },
+      { id: 44, nombre: "Mandarin Sky", precio: 200000, imagen: "images/mandarin-sky.jpg" },
+      { id: 45, nombre: "Mandarin Sky Elixir", precio: 260000, imagen: "images/mandarin-sky-elixir.jpg" },
+      { id: 46, nombre: "Lattafa Jasoor", precio: 210000, imagen: "images/lattafa-jasoor.jpg" },
+      { id: 47, nombre: "Qatar King 786", precio: 215000, imagen: "images/qatar-king-786.jpg" },
+      { id: 48, nombre: "Zukhruf Cherry", precio: 150000, imagen: "images/zukhruf-cherry.jpg" },
+      { id: 49, nombre: "Maison Alhambra Sceptre Oceana", precio: 150000, imagen: "images/maison-alhambra-sceptre-oceana.jpg" },
+      { id: 50, nombre: "Maison Alhambra Domino essence", precio: 150000, imagen: "images/maison-alhambra-domino-essence.jpg" },
+      { id: 51, nombre: "Lattafa Ana abiyedh rouge", precio: 150000, imagen: "images/lattafa-ana-abiyedh-rouge.jpg" },
+      { id: 52, nombre: "Lattafa Vintage Radio", precio: 220000, imagen: "images/lattafa-vintage-radio.jpg" }
+    ];
+
+    // Estado global de la aplicación
+    const state = {
+      perfumes: [],
+      searchQuery: '',
+      activeFilter: 'all',
+      sortBy: 'featured',
+      cart: JSON.parse(localStorage.getItem('arablab_cart') || '{}')
+    };
+
+    // Formateador de moneda COP ($200.000)
+    const formatCOP = (value) => {
+      return '$' + Number(value).toLocaleString(STORE_CONFIG.currencyLocale, {
+        maximumFractionDigits: 0
+      });
+    };
+
+    // Inferir casa perfumera para mostrar etiqueta elegante y mejorar búsquedas
+    function detectHouse(name) {
+      const lower = name.toLowerCase();
+      if (lower.includes('lattafa') || lower.includes('yara') || lower.includes('rave')) return 'Lattafa';
+      if (lower.includes('afnan')) return 'Afnan';
+      if (lower.includes('club de nuit') || lower.includes('mandarin sky')) return 'Armaf';
+      if (lower.includes('maison alhambra') || lower.includes('oud wonder')) return 'Maison Alhambra';
+      if (lower.includes('paris corner')) return 'Paris Corner';
+      if (lower.includes('game of spades')) return 'Jo Milano';
+      if (lower.includes('zukhruf')) return 'Zimaya';
+      if (lower.includes('qatar')) return 'Arabian Prestige';
+      return 'Curaduría Árabe';
+    }
+
+    // Capitalización estética para nombres escritos en minúscula en el JSON
+    function formatPerfumeTitle(name) {
+      return name
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    }
+
+    // Placeholder SVG en la paleta oficial (#241F1B espresso, #B49264 bronce, #EFE8DC marfil)
+    function createFallbackBottleSVG(title, house) {
+      const safeTitle = title.replace(/[<>&'"]/g, '');
+      const safeHouse = house.replace(/[<>&'"]/g, '');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#241F1B"/>
+              <stop offset="100%" stop-color="#1C1815"/>
+            </linearGradient>
+            <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#EFE8DC"/>
+              <stop offset="50%" stop-color="#C8A878"/>
+              <stop offset="100%" stop-color="#B49264"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#bg)"/>
+          <rect x="16" y="16" width="368" height="468" rx="12" fill="none" stroke="rgba(180,146,100,0.22)" stroke-width="1"/>
+          <circle cx="200" cy="215" r="115" fill="rgba(180,146,100,0.06)"/>
+          <!-- Tapa del frasco -->
+          <rect x="174" y="102" width="52" height="34" rx="5" fill="none" stroke="url(#bronze)" stroke-width="2.2"/>
+          <rect x="184" y="136" width="32" height="14" fill="none" stroke="url(#bronze)" stroke-width="1.8"/>
+          <!-- Cuerpo del frasco -->
+          <rect x="135" y="150" width="130" height="168" rx="16" fill="rgba(180,146,100,0.04)" stroke="url(#bronze)" stroke-width="2.2"/>
+          <rect x="148" y="164" width="104" height="140" rx="10" fill="none" stroke="rgba(180,146,100,0.28)" stroke-width="1"/>
+          <!-- Monograma AL -->
+          <text x="200" y="242" text-anchor="middle" fill="#EFE8DC" font-family="Georgia, serif" font-size="30" font-weight="bold" letter-spacing="3">AL</text>
+          <!-- Etiqueta inferior -->
+          <text x="200" y="365" text-anchor="middle" fill="#B49264" font-family="sans-serif" font-size="11" letter-spacing="3">${safeHouse.toUpperCase()}</text>
+          <text x="200" y="392" text-anchor="middle" fill="#EFE8DC" font-family="Georgia, serif" font-size="18">${safeTitle.slice(0, 26)}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Cargar catálogo desde ./perfumes.json con respaldo automático
+    async function loadCatalog() {
+      const badge = document.getElementById('dataSourceBadge');
+      try {
+        const response = await fetch('./perfumes.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Archivo perfumes.json no encontrado');
+        const data = await response.json();
+        if (!Array.isArray(data) || data.length === 0) throw new Error('JSON vacío');
+
+        state.perfumes = data.map(item => ({
+          ...item,
+          house: item.casa || detectHouse(item.nombre),
+          displayName: formatPerfumeTitle(item.nombre)
+        }));
+        badge.textContent = `Catálogo sincronizado (${state.perfumes.length} fragancias)`;
+      } catch (err) {
+        state.perfumes = FALLBACK_PERFUMES.map(item => ({
+          ...item,
+          house: detectHouse(item.nombre),
+          displayName: formatPerfumeTitle(item.nombre)
+        }));
+        badge.textContent = `Catálogo curado (${state.perfumes.length} fragancias)`;
+      }
+
+      renderCatalog();
+      updateCartUI();
+    }
+
+    // Filtrar y ordenar perfumes según controles activos
+    function getFilteredPerfumes() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      let list = state.perfumes.filter(p => {
+        const matchesQuery =
+          !q ||
+          p.nombre.toLowerCase().includes(q) ||
+          p.displayName.toLowerCase().includes(q) ||
+          p.house.toLowerCase().includes(q);
+
+        let matchesPrice = true;
+        if (state.activeFilter === 'under-200') {
+          matchesPrice = p.precio < 200000;
+        } else if (state.activeFilter === '200-260') {
+          matchesPrice = p.precio >= 200000 && p.precio <= 260000;
+        } else if (state.activeFilter === 'niche-270') {
+          matchesPrice = p.precio >= 270000;
+        }
+
+        return matchesQuery && matchesPrice;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        list = [...list].sort((a, b) => a.precio - b.precio);
+      } else if (state.sortBy === 'price-desc') {
+        list = [...list].sort((a, b) => b.precio - a.precio);
+      } else if (state.sortBy === 'alpha-asc') {
+        list = [...list].sort((a, b) => a.displayName.localeCompare(b.displayName));
+      }
+
+      return list;
+    }
+
+    // Renderizar tarjetas del catálogo
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const emptyState = document.getElementById('emptyState');
+      const counter = document.getElementById('resultsCounter');
+      const items = getFilteredPerfumes();
+
+      counter.textContent = `Mostrando ${items.length} de ${state.perfumes.length} fragancias`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = items.map(perfume => {
+        const qtyInCart = state.cart[perfume.id] || 0;
+        const fallbackImg = createFallbackBottleSVG(perfume.displayName, perfume.house);
+        const isExclusive = perfume.precio >= 270000;
+
+        return `
+          <article class="group bg-espresso-card border border-bronze/25 hover:border-bronze/60 rounded-2xl overflow-hidden shadow-card hover:shadow-bronze-glow transition-all duration-300 flex flex-col">
+            <!-- Contenedor de imagen con proporción 4:5 -->
+            <div class="relative aspect-[4/5] w-full bg-espresso-deep overflow-hidden">
+              <img
+                src="${perfume.imagen}"
+                alt="${perfume.displayName} - ${perfume.house}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${fallbackImg}';"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+              />
+
+              <!-- Viñeta inferior sutil para contraste -->
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-espresso-card via-espresso-card/45 to-transparent pointer-events-none"></div>
+
+              <!-- Etiqueta de Casa Perfumera -->
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-espresso-deep/85 backdrop-blur-md border border-bronze/30 text-[10px] font-semibold uppercase tracking-widest text-ivory">
+                ${perfume.house}
+              </span>
+
+              ${isExclusive ? `
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-bronze text-espresso-deep text-[10px] font-bold uppercase tracking-wider">
+                  Exclusivo
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Contenido de tarjeta -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="font-serif text-xl sm:text-[22px] font-semibold text-ivory leading-snug group-hover:text-bronze-light transition-colors">
+                  ${perfume.displayName}
+                </h3>
+                <p class="text-xs text-ivory-muted mt-1">Eau de Parfum · Original</p>
+              </div>
+
+              <div class="pt-3 border-t border-bronze/20 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-ivory-muted">Precio</span>
+                  <span class="text-lg sm:text-xl font-bold text-bronze-gradient tracking-tight">
+                    ${formatCOP(perfume.precio)}
+                  </span>
+                </div>
+
+                ${qtyInCart === 0 ? `
+                  <button
+                    type="button"
+                    onclick="addToCart(${perfume.id})"
+                    class="px-3.5 py-2.5 rounded-xl btn-bronze text-xs font-bold tracking-wide shrink-0"
+                  >
+                    + Agregar
+                  </button>
+                ` : `
+                  <div class="flex items-center gap-1.5 bg-espresso-deep border border-bronze/45 rounded-xl p-1">
+                    <button
+                      type="button"
+                      onclick="updateItemQty(${perfume.id}, -1)"
+                      aria-label="Restar unidad"
+                      class="w-7 h-7 rounded-lg hover:bg-espresso-card text-bronze-light font-bold flex items-center justify-center transition-colors"
+                    >
+                      −
+                    </button>
+                    <span class="min-w-[22px] text-center text-xs font-bold text-ivory">${qtyInCart}</span>
+                    <button
+                      type="button"
+                      onclick="updateItemQty(${perfume.id}, 1)"
+                      aria-label="Sumar unidad"
+                      class="w-7 h-7 rounded-lg hover:bg-espresso-card text-bronze-light font-bold flex items-center justify-center transition-colors"
+                    >
+                      +
+                    </button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Guardar estado del carrito en localStorage
+    function saveCart() {
+      localStorage.setItem('arablab_cart', JSON.stringify(state.cart));
+    }
+
+    // Mostrar notificación toast discreta
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    // Agregar producto al pedido
+    function addToCart(id) {
+      const perfume = state.perfumes.find(p => p.id === id);
+      if (!perfume) return;
+
+      state.cart[id] = (state.cart[id] || 0) + 1;
+      saveCart();
+      renderCatalog();
+      updateCartUI();
+      showToast(`"${perfume.displayName}" agregado a tu pedido`);
+    }
+
+    // Ajustar cantidad en carrito
+    function updateItemQty(id, delta) {
+      if (!state.cart[id]) return;
+      state.cart[id] += delta;
+      if (state.cart[id] <= 0) {
+        delete state.cart[id];
+      }
+      saveCart();
+      renderCatalog();
+      updateCartUI();
+    }
+
+    // Actualizar interfaz del Drawer lateral, contadores y progreso de envío gratis
+    function updateCartUI() {
+      const entries = Object.entries(state.cart)
+        .map(([id, qty]) => {
+          const product = state.perfumes.find(p => p.id === Number(id));
+          return product ? { product, qty } : null;
+        })
+        .filter(Boolean);
+
+      const totalUnits = entries.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = entries.reduce((sum, item) => sum + item.product.precio * item.qty, 0);
+
+      document.getElementById('headerCartCount').textContent = totalUnits;
+      const floatingCartBtn = document.getElementById('floatingCartBtn');
+      const floatingCartBadge = document.getElementById('floatingCartBadge');
+      floatingCartBadge.textContent = totalUnits;
+
+      if (totalUnits > 0) {
+        floatingCartBtn.classList.remove('hidden');
+        floatingCartBtn.classList.add('flex');
+      } else {
+        floatingCartBtn.classList.add('hidden');
+        floatingCartBtn.classList.remove('flex');
+      }
+
+      // Barra de progreso de envío gratis (meta: 3 unidades)
+      const threshold = STORE_CONFIG.freeShippingThreshold;
+      const remaining = Math.max(0, threshold - totalUnits);
+      const progressPct = Math.min(100, (totalUnits / threshold) * 100);
+
+      const progressText = document.getElementById('shippingProgressText');
+      const progressCount = document.getElementById('shippingProgressCount');
+      const progressBar = document.getElementById('shippingProgressBar');
+      const shippingStatus = document.getElementById('cartShippingStatus');
+
+      progressBar.style.width = `${progressPct}%`;
+      progressCount.textContent = `${Math.min(totalUnits, threshold)}/${threshold}`;
+
+      if (totalUnits >= threshold) {
+        progressText.innerHTML = '🎉 <strong class="text-bronze-light">¡Tienes ENVÍO GRATIS a toda Colombia!</strong>';
+        shippingStatus.textContent = 'GRATIS';
+        shippingStatus.className = 'text-emerald-400 font-bold';
+      } else {
+        const word = remaining === 1 ? 'perfume' : 'perfumes';
+        progressText.textContent = `¡Te faltan ${remaining} ${word} para envío GRATIS!`;
+        shippingStatus.textContent = totalUnits === 0 ? 'Por confirmar' : 'Tarifa estándar';
+        shippingStatus.className = 'text-ivory font-medium';
+      }
+
+      document.getElementById('cartTotalUnits').textContent = totalUnits;
+      document.getElementById('cartSubtotal').textContent = formatCOP(subtotal);
+      document.getElementById('sendWhatsAppBtn').disabled = totalUnits === 0;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-12 h-12 rounded-2xl bg-espresso-deep border border-bronze/25 flex items-center justify-center text-bronze mb-3">
+              ✦
+            </div>
+            <p class="font-serif text-xl text-ivory">Tu selección está vacía</p>
+            <p class="text-xs text-ivory-muted mt-1 max-w-xs">
+              Explora el catálogo y agrega las fragancias que deseas cotizar o pedir.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = entries.map(({ product, qty }) => {
+        const fallbackImg = createFallbackBottleSVG(product.displayName, product.house);
+        return `
+          <div class="flex items-center gap-3.5 p-3 rounded-xl bg-espresso-deep/90 border border-bronze/20">
+            <img
+              src="${product.imagen}"
+              alt="${product.displayName}"
+              onerror="this.onerror=null; this.src='${fallbackImg}';"
+              class="w-14 h-16 rounded-lg object-cover bg-espresso shrink-0 border border-bronze/25"
+            />
+            <div class="flex-1 min-w-0">
+              <p class="text-[10px] uppercase tracking-wider text-bronze">${product.house}</p>
+              <h4 class="font-serif text-base font-semibold text-ivory truncate">${product.displayName}</h4>
+              <p class="text-xs text-ivory-muted mt-0.5">${formatCOP(product.precio)} c/u</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-espresso border border-bronze/25 rounded-lg p-1">
+              <button
+                type="button"
+                onclick="updateItemQty(${product.id}, -1)"
+                class="w-6 h-6 rounded hover:bg-espresso-card text-ivory hover:text-bronze-light text-xs font-bold"
+              >
+                −
+              </button>
+              <span class="min-w-[18px] text-center text-xs font-semibold text-ivory">${qty}</span>
+              <button
+                type="button"
+                onclick="updateItemQty(${product.id}, 1)"
+                class="w-6 h-6 rounded hover:bg-espresso-card text-ivory hover:text-bronze-light text-xs font-bold"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Generar enlace estructurado de WhatsApp con el resumen del pedido
+    function sendOrderToWhatsApp() {
+      const entries = Object.entries(state.cart)
+        .map(([id, qty]) => {
+          const product = state.perfumes.find(p => p.id === Number(id));
+          return product ? { product, qty } : null;
+        })
+        .filter(Boolean);
+
+      if (entries.length === 0) return;
+
+      const totalUnits = entries.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = entries.reduce((sum, item) => sum + item.product.precio * item.qty, 0);
+      const city = document.getElementById('customerCityInput').value.trim();
+
+      const lines = [
+        `Hola *ARAB LAB | Perfumes* ✨, quiero cotizar/pedir las siguientes fragancias:`,
+        ``
+      ];
+
+      entries.forEach(({ product, qty }) => {
+        lines.push(`• *${qty}x* ${product.displayName} (${product.house}) — ${formatCOP(product.precio * qty)}`);
+      });
+
+      lines.push(``);
+      lines.push(`📦 *Total unidades:* ${totalUnits}`);
+      lines.push(`🚚 *Envío:* ${totalUnits >= STORE_CONFIG.freeShippingThreshold ? 'GRATIS (3+ unidades)' : 'Por confirmar'}`);
+      if (city) {
+        lines.push(`📍 *Ciudad de entrega:* ${city}`);
+      }
+      lines.push(`💰 *Subtotal estimado:* ${formatCOP(subtotal)}`);
+      lines.push(``);
+      lines.push(`¿Me confirmas disponibilidad y métodos de pago?`);
+
+      const encodedText = encodeURIComponent(lines.join('\n'));
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodedText}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Abrir y cerrar Drawer lateral
+    function openCartDrawer() {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        overlay.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      overlay.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 300);
+    }
+
+    // Inicialización de eventos
+    document.addEventListener('DOMContentLoaded', () => {
+      const advisorMsg = encodeURIComponent('Hola ARAB LAB ✨, estoy viendo su catálogo y me gustaría recibir asesoría para elegir mi próxima fragancia árabe.');
+      document.getElementById('floatingAdvisorBtn').href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${advisorMsg}`;
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderCatalog();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderCatalog();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderCatalog();
+      });
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach(b => {
+            b.classList.remove('bg-bronze', 'text-espresso-deep', 'border-bronze', 'font-semibold');
+            b.classList.add('bg-espresso-deep', 'text-ivory/85', 'border-bronze/20', 'font-medium');
+          });
+          btn.classList.remove('bg-espresso-deep', 'text-ivory/85', 'border-bronze/20', 'font-medium');
+          btn.classList.add('bg-bronze', 'text-espresso-deep', 'border-bronze', 'font-semibold');
+
+          state.activeFilter = btn.dataset.filter;
+          renderCatalog();
+        });
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.searchQuery = '';
+        state.activeFilter = 'all';
+        state.sortBy = 'featured';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        document.getElementById('sortSelect').value = 'featured';
+        document.querySelector('.filter-pill[data-filter="all"]').click();
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('floatingCartBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cartOverlay').addEventListener('click', closeCartDrawer);
+      document.getElementById('sendWhatsAppBtn').addEventListener('click', sendOrderToWhatsApp);
+
+      loadCatalog();
+    });
+  </script>
+</body>
+</html>
